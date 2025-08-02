@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonauto DJ Station Ultimate</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dj-station">
+        <!-- Header -->
+        <header class="station-header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>SONAUTO DJ ULTIMATE</h1>
+            </div>
+            <div class="credits-display">
+                <span id="creditsCount">Loading...</span> Credits
+            </div>
+        </header>
+
+        <!-- Main DJ Interface -->
+        <main class="dj-interface">
+            <!-- Left Deck -->
+            <section class="deck left-deck">
+                <div class="deck-header">
+                    <h2>DECK A</h2>
+                    <div class="deck-controls">
+                        <button class="deck-btn" id="loadDeckA"><i class="fas fa-upload"></i></button>
+                        <button class="deck-btn" id="generateDeckA"><i class="fas fa-magic"></i></button>
+                    </div>
+                </div>
+                <div class="waveform-container">
+                    <canvas id="waveformA" class="waveform"></canvas>
+                    <div class="playhead" id="playheadA"></div>
+                </div>
+                <div class="track-info">
+                    <div class="track-title" id="trackTitleA">No track loaded</div>
+                    <div class="track-time">
+                        <span id="currentTimeA">0:00</span> / <span id="durationA">0:00</span>
+                    </div>
+                </div>
+                <div class="deck-controls-bottom">
+                    <button class="play-btn" id="playA"><i class="fas fa-play"></i></button>
+                    <button class="cue-btn" id="cueA">CUE</button>
+                    <div class="tempo-control">
+                        <label>TEMPO</label>
+                        <input type="range" id="tempoA" min="0.5" max="2" value="1" step="0.01">
+                        <span id="tempoValueA">100%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Mixer -->
+            <section class="mixer">
+                <div class="crossfader-section">
+                    <div class="crossfader-container">
+                        <input type="range" id="crossfader" class="crossfader" min="0" max="100" value="50">
+                        <div class="crossfader-labels">
+                            <span>A</span>
+                            <span>B</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="channel-controls">
+                    <div class="channel">
+                        <h3>CHANNEL A</h3>
+                        <div class="eq-controls">
+                            <div class="eq-knob">
+                                <label>HIGH</label>
+                                <input type="range" id="highA" min="0" max="2" value="1" step="0.1">
+                            </div>
+                            <div class="eq-knob">
+                                <label>MID</label>
+                                <input type="range" id="midA" min="0" max="2" value="1" step="0.1">
+                            </div>
+                            <div class="eq-knob">
+                                <label>LOW</label>
+                                <input type="range" id="lowA" min="0" max="2" value="1" step="0.1">
+                            </div>
+                        </div>
+                        <div class="volume-control">
+                            <input type="range" id="volumeA" class="volume-fader" min="0" max="1" value="0.8" step="0.01" orient="vertical">
+                        </div>
+                    </div>
+                    
+                    <div class="channel">
+                        <h3>CHANNEL B</h3>
+                        <div class="eq-controls">
+                            <div class="eq-knob">
+                                <label>HIGH</label>
+                                <input type="range" id="highB" min="0" max="2" value="1" step="0.1">
+                            </div>
+                            <div class="eq-knob">
+                                <label>MID</label>
+                                <input type="range" id="midB" min="0" max="2" value="1" step="0.1">
+                            </div>
+                            <div class="eq-knob">
+                                <label>LOW</label>
+                                <input type="range" id="lowB" min="0" max="2" value="1" step="0.1">
+                            </div>
+                        </div>
+                        <div class="volume-control">
+                            <input type="range" id="volumeB" class="volume-fader" min="0" max="1" value="0.8" step="0.01" orient="vertical">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="master-controls">
+                    <h3>MASTER</h3>
+                    <div class="master-volume">
+                        <input type="range" id="masterVolume" class="volume-fader" min="0" max="1" value="0.7" step="0.01" orient="vertical">
+                        <label>VOLUME</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Deck -->
+            <section class="deck right-deck">
+                <div class="deck-header">
+                    <h2>DECK B</h2>
+                    <div class="deck-controls">
+                        <button class="deck-btn" id="loadDeckB"><i class="fas fa-upload"></i></button>
+                        <button class="deck-btn" id="generateDeckB"><i class="fas fa-magic"></i></button>
+                    </div>
+                </div>
+                <div class="waveform-container">
+                    <canvas id="waveformB" class="waveform"></canvas>
+                    <div class="playhead" id="playheadB"></div>
+                </div>
+                <div class="track-info">
+                    <div class="track-title" id="trackTitleB">No track loaded</div>
+                    <div class="track-time">
+                        <span id="currentTimeB">0:00</span> / <span id="durationB">0:00</span>
+                    </div>
+                </div>
+                <div class="deck-controls-bottom">
+                    <button class="play-btn" id="playB"><i class="fas fa-play"></i></button>
+                    <button class="cue-btn" id="cueB">CUE</button>
+                    <div class="tempo-control">
+                        <label>TEMPO</label>
+                        <input type="range" id="tempoB" min="0.5" max="2" value="1" step="0.01">
+                        <span id="tempoValueB">100%</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Generation Panel -->
+        <section class="generation-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-magic"></i> AI GENERATION STUDIO</h2>
+                <button id="toggleGenerationPanel" class="toggle-btn">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+            <div class="panel-content">
+                <div class="generation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="promptInput">Prompt</label>
+                            <input type="text" id="promptInput" placeholder="Describe your track (e.g., 'Energetic EDM with heavy bass')">
+                        </div>
+                        <div class="form-group">
+                            <label for="tagsInput">Tags</label>
+                            <input type="text" id="tagsInput" placeholder="electronic, dance, energetic (comma separated)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lyricsInput">Lyrics (optional)</label>
+                            <textarea id="lyricsInput" placeholder="Enter lyrics here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="instrumentalToggle">
+                                <input type="checkbox" id="instrumentalToggle"> Instrumental
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="promptStrength">Prompt Strength</label>
+                            <input type="range" id="promptStrength" min="1" max="5" value="2.3" step="0.1">
+                            <span id="promptStrengthValue">2.3</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="balanceStrength">Balance</label>
+                            <input type="range" id="balanceStrength" min="0" max="1" value="0.7" step="0.1">
+                            <span id="balanceStrengthValue">0.7</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="generateBtn" class="generate-btn">
+                            <i class="fas fa-magic"></i> GENERATE TRACK
+                        </button>
+                        <button id="extendBtn" class="extend-btn" disabled>
+                            <i class="fas fa-plus"></i> EXTEND TRACK
+                        </button>
+                        <button id="inpaintBtn" class="inpaint-btn" disabled>
+                            <i class="fas fa-edit"></i> INPAINT TRACK
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Queue Panel -->
+        <section class="queue-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-list"></i> TRACK QUEUE</h2>
+            </div>
+            <div class="queue-content">
+                <div id="queueList" class="queue-list">
+                    <!-- Queue items will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Panel -->
+        <section class="status-panel">
+            <div class="status-content">
+                <div id="statusMessages" class="status-messages">
+                    <div class="status-message">Ready to generate music...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generation Modal -->
+        <div id="generationModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Generating Track...</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="generation-progress">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div id="generationStatus" class="generation-status">Starting generation...</div>
+                    </div>
+                    <div class="generation-details">
+                        <div><strong>Task ID:</strong> <span id="taskId">-</span></div>
+                        <div><strong>Status:</strong> <span id="currentStatus">-</span></div>
+                        <div><strong>Time Elapsed:</strong> <span id="timeElapsed">0s</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
