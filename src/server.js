@@ -38,6 +38,12 @@ class SonautoDJServer {
             res.sendFile(path.join(__dirname, '../index.html'));
         });
 
+        // Download server endpoint
+        this.app.get('/api/download-server', (req, res) => {
+            // This would create a zip of the server files
+            res.json({ message: 'Server download functionality - implementation depends on requirements' });
+        });
+
         // API Routes
         this.app.get('/api/credits', async (req, res) => {
             try {
@@ -382,4 +388,3 @@ if (require.main === module) {
 }
 
 module.exports = SonautoDJServer;
-

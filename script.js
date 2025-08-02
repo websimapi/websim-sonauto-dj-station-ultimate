@@ -99,6 +99,11 @@ class SonautoDJStation {
     }
 
     setupEventListeners() {
+        // Download server button
+        document.getElementById('downloadServerBtn').addEventListener('click', () => {
+            this.downloadServer();
+        });
+
         // Deck controls
         ['A', 'B'].forEach(deckId => {
             // Play/Pause buttons
@@ -581,6 +586,18 @@ class SonautoDJStation {
         const remainingSeconds = Math.floor(seconds % 60);
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     }
+
+    downloadServer() {
+        // Create a link to download the server files
+        const link = document.createElement('a');
+        link.href = '/api/download-server';
+        link.download = 'sonauto-dj-server.zip';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        this.addStatusMessage('Server download initiated', 'success');
+    }
 }
 
 // Initialize DJ Station when page loads
@@ -591,4 +608,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Make djStation globally available for inline handlers
 window.djStation = djStation;
-

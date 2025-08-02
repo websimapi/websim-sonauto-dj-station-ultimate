@@ -73,6 +73,30 @@ body {
     font-weight: bold;
 }
 
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-btn {
+    background: var(--surface-light);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.header-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
 /* Main DJ Interface */
 .dj-interface {
     display: grid;
@@ -721,4 +745,3 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #ff8800;
 }
-
